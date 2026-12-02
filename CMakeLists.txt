@@ -7,6 +7,12 @@ set(CMAKE_OSX_ARCHITECTURES arm64 x86_64)
 set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)
 project(thirdparty-gtsam)
 
+if(WIN32)
+    set(CMAKE_SHARED_LIBRARY_PREFIX "")
+    set(CMAKE_STATIC_LIBRARY_PREFIX "")
+    set(CMAKE_IMPORT_LIBRARY_PREFIX "")
+endif()
+
 include(FetchContent)
 
 # Fetch Eigen
